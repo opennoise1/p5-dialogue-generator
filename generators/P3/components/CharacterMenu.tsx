@@ -66,6 +66,7 @@ const CharacterMenu = ({ char, emote, setChar, setEmote, setEmoteMenus, setName 
         <option value='Ounishi'>Ms. Ounishi</option>
         <option value='Natsuki'>Natsuki Moriyama</option>
         <option value='Nozomi'>Nozomi Suemitsu</option>
+        <option value='NPC'>NPCs</option>
         <option value='MC'>Protagonist (Male)</option>
         <option value='FeMC'>Protagonist (Female)</option>
         <option value='Ryoji'>Ryoji Mochizuki</option>
