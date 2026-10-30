@@ -8,7 +8,7 @@ module.exports = {
   mode: "production",
   output: {
     path: path.resolve(__dirname, "build"),
-    filename: "[name].bundle.js",
+    filename: "bundle.js",
     publicPath: '/'
   },
   resolve: {
@@ -41,17 +41,21 @@ module.exports = {
       {
         test: /\.(ts|tsx)$/,
         loader: "ts-loader",
+        exclude: /node_modules/,
       },
       {
         enforce: "pre",
-        test: /\.js$|jsx/,
+        test: /\.(js|jsx)$/,
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['@babel/preset-env', '@babel/preset-react'],
-          },
-        },
+            presets: [
+              '@babel/preset-env', 
+              ['@babel/preset-react', { runtime: 'automatic' }]
+          ],
+        }
+        }
       },
       {
         test: /\.css$/,
@@ -67,6 +71,7 @@ module.exports = {
     new MiniCssExtractPlugin({
       filename: "./assets/p5styles.css",
       filename: "./assets/p4styles.css",
+      filename: "./assets/p3styles.css",
     }),
   ],
   // Prevents there from being multiple instances of React and ReactDOM. Instead, Webpack will bundle from one source.

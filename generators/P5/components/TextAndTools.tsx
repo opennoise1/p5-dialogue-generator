@@ -125,6 +125,7 @@ const TextAndTools = ({ char, setChar, emote, setEmote, costume, setCostume, set
         </div>
         <div id='genLinks'>
           <div>Other generators:</div>
+            <img id='p3logo' alt='Persona 3 logo' src='../images/logos/persona3logo.png' width={85} height='auto'></img>
             <img id='p4logo' alt='Persona 4 logo' src='../images/logos/persona4logo.png' width={85} height='auto'></img>
         </div>
       </div>

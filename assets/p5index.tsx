@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import React, { StrictMode } from 'react';
 import { render } from 'react-dom';
 import ScrollToTop from '../utils/ScrollToTop';
 import App from '../generators/P5/Persona5';
