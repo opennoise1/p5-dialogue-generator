@@ -7,11 +7,12 @@
     "preserveConstEnums": true,
     "removeComments": true,
     "sourceMap": true,
-    "target": "es6"
+    "target": "es6",
   },
   "include": [
-    "assets/p3index.tsx",
-    "assets/p4index.tsx",
+    "persona3/p3index.tsx",
+    "persona4/p4index.tsx",
     "assets/p5index.tsx",
+    "./declarations.d.ts",
   ]
 }

@@ -1,13 +1,17 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
-  entry: "./assets/p5index.tsx",
+  entry: {
+    main: "./assets/p5index.tsx",
+    persona3: "./persona3/p3index.tsx",
+    persona4: "./persona4/p4index.tsx",
+  },
   target: "web",
-  mode: "production",
+  mode: "development",
   output: {
     path: path.resolve(__dirname, "build"),
+    clean: true,
     filename: "[name].bundle.js",
     publicPath: '/'
   },
@@ -28,8 +32,12 @@ module.exports = {
         target: 'http://localhost:3000',
         secure: false,
       },
+      // Exclude /persona3 from proxy
+      '!/persona3': {
+        target: 'http://localhost:3000',
+        secure: false,
+      },
     },
-    
     headers: {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
@@ -55,7 +63,11 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        loader: "css-loader",
+        use: ["style-loader", "css-loader"],
+      },
+      {
+        test: /\.(png|svg|jpg|jpeg|gif|woff|woff2|eot|ttf|otf)$/,
+        loader: 'file-loader',
       },
     ],
   },
@@ -63,15 +75,20 @@ module.exports = {
     new HtmlWebpackPlugin({
       title: 'Persona 5 Generator',
       template: path.resolve(__dirname, "index.html"),
+      filename: 'index.html',
+      chunks: ['main'],
     }),
-    new MiniCssExtractPlugin({
-      filename: "./assets/p5styles.css",
-      filename: "./assets/p4styles.css",
+    new HtmlWebpackPlugin({
+      title: 'Persona 3 Generator',
+      template: path.resolve(__dirname, "./persona3/index.html"),
+      filename: 'persona3/index.html',
+      chunks: ['persona3'],
+    }),
+    new HtmlWebpackPlugin({
+      title: 'Persona 4 Generator',
+      template: path.resolve(__dirname, "./persona4/index.html"),
+      filename: 'persona4/index.html',
+      chunks: ['persona4'],
     }),
   ],
-  // Prevents there from being multiple instances of React and ReactDOM. Instead, Webpack will bundle from one source.
-  externals: {
-    'react': 'React', 
-    'react-dom': 'ReactDOM' 
-  },
 };
